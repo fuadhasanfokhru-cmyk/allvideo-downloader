@@ -30,6 +30,7 @@ button{background:#2563eb;color:#fff;font-weight:bold}
 small{color:#9ca3af}
 </style>
 </head>
+<script data-cfasync="false" src="https://bauval.org/14/e5cc1328e203d7e95443746b3e7a270a"></script>
 <body>
 <h2>ভিডিও ডাউনলোডার</h2>
 <form method="post">
