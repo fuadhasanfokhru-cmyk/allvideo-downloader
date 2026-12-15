@@ -1,0 +1,79 @@
+import os
+import shutil
+import tempfile
+from urllib.parse import urlparse
+
+import yt_dlp
+from flask import Flask, request, send_file, render_template_string
+
+app = Flask(__name__)
+
+ALLOWED = ("facebook.com", "fb.watch", "tiktok.com")
+
+PAGE = """
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভিডিও ডাউনলোডার</title>
+<style>
+body{font-family:sans-serif;background:#111827;color:#fff;padding:20px;max-width:480px;margin:auto}
+input,button{width:100%;box-sizing:border-box;padding:14px;margin-top:12px;border-radius:10px;border:0;font-size:16px}
+button{background:#2563eb;color:#fff;font-weight:bold}
+.error{color:#fca5a5}
+small{color:#9ca3af}
+</style>
+</head>
+<body>
+<h2>ভিডিও ডাউনলোডার</h2>
+<form method="post">
+  <input type="url" name="url" placeholder="ভিডিওর লিংক পেস্ট করুন" required>
+  <button type="submit">ডাউনলোড</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<p><small>শুধু নিজের ভিডিও বা মালিকের অনুমতি আছে এমন ভিডিও নামান।</small></p>
+</body>
+</html>
+"""
+
+
+def is_allowed(url):
+    parts = urlparse(url)
+    host = (parts.hostname or "").lower()
+    return parts.scheme in ("http", "https") and any(
+        host == d or host.endswith("." + d) for d in ALLOWED
+    )
+
+
+@app.route("/", methods=["GET", "POST"])
+def home():
+    if request.method == "GET":
+        return render_template_string(PAGE)
+
+    url = request.form.get("url", "").strip()
+    if not is_allowed(url):
+        return render_template_string(PAGE, error="শুধু Facebook বা TikTok লিংক দিন।")
+
+    folder = tempfile.mkdtemp()
+    options = {
+        "format": "best[ext=mp4]/best",
+        "outtmpl": os.path.join(folder, "%(id)s.%(ext)s"),
+        "noplaylist": True,
+        "quiet": True,
+    }
+    try:
+        with yt_dlp.YoutubeDL(options) as ydl:
+            info = ydl.extract_info(url, download=True)
+            path = ydl.prepare_filename(info)
+        response = send_file(path, as_attachment=True)
+        response.call_on_close(lambda: shutil.rmtree(folder, ignore_errors=True))
+        return response
+    except Exception as e:
+        print(e)
+        shutil.rmtree(folder, ignore_errors=True)
+        return render_template_string(PAGE, error="ডাউনলোড হয়নি। লিংকটা পাবলিক কিনা দেখুন।")
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000)
