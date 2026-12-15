@@ -38,6 +38,19 @@ small{color:#9ca3af}
 </form>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 <p><small>শুধু নিজের ভিডিও বা মালিকের অনুমতি আছে এমন ভিডিও নামান।</small></p>
+<!-- বিজ্ঞাপন: Banner 300x250 -->
+<div style="text-align:center;margin-top:20px">
+<script>
+  atOptions = {
+    'key' : 'd54b3f8fcf9cc338cdd7c0950752a6e4',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/d54b3f8fcf9cc338cdd7c0950752a6e4"></script>
+</div>
 <!-- বিজ্ঞাপন: Native Banner -->
 <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/257ee520b2831cd8322cf5835ac4fa9d"></script>
 <div id="container-257ee520b2831cd8322cf5835ac4fa9d"></div>
