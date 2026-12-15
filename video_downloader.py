@@ -1,10 +1,12 @@
 import os
 import shutil
+import struct
 import tempfile
+import zlib
 from urllib.parse import urlparse
 
 import yt_dlp
-from flask import Flask, request, send_file, render_template_string
+from flask import Flask, request, send_file, render_template_string, jsonify, Response
 
 app = Flask(__name__)
 
@@ -17,6 +19,8 @@ PAGE = """
 <meta charset="utf-8">
 <meta name="google-site-verification" content="YQlwkVBpvu52T3SM-ZMMk-vtTyNw-GbWCQJLPjmREsA" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#2563eb">
 <title>ভিডিও ডাউনলোডার</title>
 <style>
 body{font-family:sans-serif;background:#111827;color:#fff;padding:20px;max-width:480px;margin:auto}
@@ -34,6 +38,9 @@ small{color:#9ca3af}
 </form>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 <p><small>শুধু নিজের ভিডিও বা মালিকের অনুমতি আছে এমন ভিডিও নামান।</small></p>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
+</script>
 </body>
 </html>
 """
@@ -74,6 +81,64 @@ def home():
         print(e)
         shutil.rmtree(folder, ignore_errors=True)
         return render_template_string(PAGE, error="ডাউনলোড হয়নি। লিংকটা পাবলিক কিনা দেখুন।")
+
+
+def make_icon(size):
+    """নীল পটভূমিতে সাদা ডাউনলোড তীর, PNG আইকন।"""
+    rows = []
+    c = size / 2
+    for y in range(size):
+        row = bytearray([0])
+        for x in range(size):
+            dx, dy = (x - c) / size, (y - c) / size
+            white = (
+                (abs(dx) < 0.07 and -0.28 < dy < 0.08)
+                or (dy >= 0.0 and dy < 0.2 and abs(dx) < 0.2 - dy)
+                or (0.24 < dy < 0.3 and abs(dx) < 0.25)
+            )
+            row += bytes((255, 255, 255)) if white else bytes((37, 99, 235))
+        rows.append(bytes(row))
+    raw = b"".join(rows)
+
+    def chunk(t, d):
+        body = t + d
+        return struct.pack(">I", len(d)) + body + struct.pack(">I", zlib.crc32(body))
+
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
+
+
+@app.route("/manifest.json")
+def manifest():
+    return jsonify(
+        name="ভিডিও ডাউনলোডার",
+        short_name="ডাউনলোডার",
+        start_url="/",
+        display="standalone",
+        background_color="#111827",
+        theme_color="#2563eb",
+        icons=[
+            {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+            {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+        ],
+    )
+
+
+@app.route("/icon-<int:size>.png")
+def icon(size):
+    if size not in (192, 512):
+        return "", 404
+    return Response(make_icon(size), mimetype="image/png")
+
+
+@app.route("/sw.js")
+def service_worker():
+    js = "self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('fetch',()=>{});"
+    return Response(js, mimetype="application/javascript")
 
 
 if __name__ == "__main__":
