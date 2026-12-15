@@ -38,7 +38,8 @@ small{color:#9ca3af}
 </form>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 <p><small>শুধু নিজের ভিডিও বা মালিকের অনুমতি আছে এমন ভিডিও নামান।</small></p>
-<script>
+<script><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/257ee520b2831cd8322cf5835ac4fa9d"></script>
+<div id="container-257ee520b2831cd8322cf5835ac4fa9d"></div>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 </script>
 </body>
