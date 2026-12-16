@@ -100,6 +100,7 @@ f.onsubmit=function(){
 window.addEventListener('pageshow',function(){g.disabled=false;g.textContent='ডাউনলোড করুন';});
 </script>
 <script data-cfasync="false" src="https://abscloud.org/1/6d91e58ab4aea2e5fa6f362b1bf3c746"></script>
+<script data-cfasync="false" src="https://bauval.org/14/e5cc1328e203d7e95443746b3e7a270a"></script>
 </body>
 </html>
 """
