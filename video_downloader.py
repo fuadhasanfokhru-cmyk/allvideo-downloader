@@ -33,8 +33,11 @@ body{margin:0;font-family:sans-serif;color:#fff;background:radial-gradient(circl
 .logo{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:18px}
 .logo img{border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .logo i{display:inline-block;width:38px;height:38px;border-radius:10px;background:#fff;color:#4f46e5;text-align:center;line-height:38px;font-style:normal;font-size:22px}
-h1{font-size:31px;line-height:1.3;text-align:center;margin:34px 0 8px;text-shadow:0 3px 14px rgba(0,0,0,.3)}
-h1 em{font-style:normal;color:#fde047}
+h1{font-size:34px;line-height:1.35;text-align:center;margin:26px 0 10px;font-weight:800;letter-spacing:.2px;text-shadow:0 4px 18px rgba(30,10,90,.45)}
+h1 .pl{background:linear-gradient(90deg,#fff,#e9d5ff 50%,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(30,10,90,.45))}
+h1 em{font-style:normal;font-size:1.22em;background:linear-gradient(90deg,#fde047,#fb923c 45%,#f472b6 75%,#fde047);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px rgba(253,224,71,.55));animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.tag{display:table;margin:22px auto 0;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:bold;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
 .sub{text-align:center;color:#e9d5ff;margin:0 0 24px;font-size:16px}
 .box{display:flex;gap:8px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:18px;padding:8px;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .box input{flex:1;min-width:0;border:0;border-radius:10px;padding:14px;font-size:16px;background:#fff;color:#111}
@@ -56,6 +59,10 @@ details p{margin:10px 0 0;color:#f3e8ff}
 .instbar div{flex:1;font-size:14px;line-height:1.4}
 .instbar b{display:block;font-size:16px}
 .instbar button{border:0;border-radius:999px;background:linear-gradient(90deg,#6366f1,#db2777);color:#fff;font-weight:bold;padding:11px 16px;font-size:14px}
+#ib2{margin:0 0 6px;padding:18px 16px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+#ib2 img{width:68px;height:68px;border-radius:16px}
+#ib2 b{font-size:19px;margin-bottom:2px}
+#ib2 button{font-size:16px;padding:13px 20px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .inst{border:0;border-radius:999px;background:#fff;color:#6d28d9;font-weight:bold;font-size:14px;padding:10px 16px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .sp{display:block;margin:22px 0 0;padding:14px;border-radius:14px;background:rgba(255,255,255,.18);border:1px dashed rgba(255,255,255,.6);text-align:center;color:#fff;text-decoration:none;font-weight:bold}
@@ -65,8 +72,10 @@ small{display:block;text-align:center;color:#e9d5ff;margin-top:30px;line-height:
 </head>
 <body>
 <div class="wrap">
-<div class="top"><div class="logo"><img src="/icon-192.png" alt="" width="42" height="42"> ভিডিও ডাউনলোডার</div><button type="button" class="inst" id="inst">&#8681; অ্যাপ ইনস্টল</button></div>
-<h1>ফেসবুক ও টিকটক ভিডিও<br><em>ফ্রিতে</em> ডাউনলোড করুন</h1>
+<button type="button" class="inst" id="inst" style="display:none"></button>
+<div class="instbar" id="ib2"><img src="/icon-192.png" alt=""><div><b>হোম স্ক্রিনে অ্যাপ রাখুন</b>পরের বার এক চাপেই খুলবে</div><button type="button" id="inst2">ইনস্টল</button></div>
+<div class="tag">&#10024; ১০০% ফ্রি ভিডিও ডাউনলোডার</div>
+<h1><span class="pl">ফেসবুক ও টিকটক ভিডিও</span><br><em>ফ্রিতে</em> <span class="pl">ডাউনলোড করুন</span></h1>
 <p class="sub">লিংক পেস্ট করুন, বাকিটা আমাদের</p>
 
 <form method="post" id="f">
@@ -84,9 +93,7 @@ small{display:block;text-align:center;color:#e9d5ff;margin-top:30px;line-height:
 <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/257ee520b2831cd8322cf5835ac4fa9d"></script>
 <div id="container-257ee520b2831cd8322cf5835ac4fa9d"></div>
 
-<a class="sp" href="https://araplhn.org/4/3ae600edef21047a81f99df94728889d" target="_blank" rel="sponsored noopener">আজকের বিশেষ অফার দেখুন<em>বিজ্ঞাপন</em></a>
 
-<div class="instbar" id="ib2"><img src="/icon-192.png" alt=""><div><b>হোম স্ক্রিনে অ্যাপ রাখুন</b>পরের বার এক চাপেই খুলবে</div><button type="button" id="inst2">ইনস্টল</button></div>
 
 <h2>কীভাবে ডাউনলোড করবেন</h2>
 <div class="step"><b>১</b><div>ফেসবুক বা টিকটকে ভিডিওর <strong>Share</strong> চেপে <strong>Copy link</strong> করুন</div></div>
@@ -124,7 +131,6 @@ i2.onclick=function(){ib.click();};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
 window.addEventListener('pageshow',function(){g.disabled=false;g.textContent='ডাউনলোড করুন';});
 </script>
-<script data-cfasync="false" src="https://abscloud.org/1/6d91e58ab4aea2e5fa6f362b1bf3c746"></script>
 <script data-cfasync="false" src="https://bauval.org/14/e5cc1328e203d7e95443746b3e7a270a"></script>
 </body>
 </html>
