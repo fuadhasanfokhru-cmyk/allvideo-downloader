@@ -15,7 +15,7 @@ ALLOWED = ("facebook.com", "fb.watch", "tiktok.com")
 
 PAGE = """
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="YQlwkVBpvu52T3SM-ZMMk-vtTyNw-GbWCQJLPjmREsA" />
@@ -23,25 +23,31 @@ PAGE = """
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<meta name="theme-color" content="#4f46e5">
-<meta name="description" content="ফেসবুক ও টিকটকের পাবলিক ভিডিও ফ্রিতে ডাউনলোড করুন, কোনো অ্যাপ ছাড়াই।">
-<title>ভিডিও ডাউনলোডার - ফ্রি ও সহজ</title>
+<meta name="theme-color" content="#047857">
+<meta name="description" content="Download public Facebook and TikTok videos for free. No app needed, just paste the link.">
+<title>Free Video Downloader - Facebook &amp; TikTok</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;color:#fff;background:radial-gradient(circle at 15% 0%,#6366f1 0%,transparent 45%),radial-gradient(circle at 100% 100%,#db2777 0%,transparent 50%),linear-gradient(160deg,#4338ca 0%,#7e22ce 55%,#be185d 100%);min-height:100vh}
+body{margin:0;font-family:sans-serif;color:#fff;background:radial-gradient(circle at 12% 0%,#6ee7b7 0%,transparent 42%),radial-gradient(circle at 100% 100%,#a3e635 0%,transparent 45%),linear-gradient(160deg,#059669 0%,#0f766e 55%,#115e59 100%);min-height:100vh}
 .wrap{max-width:520px;margin:auto;padding:8px 18px 40px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:18px}
 .logo img{border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.logo i{display:inline-block;width:38px;height:38px;border-radius:10px;background:#fff;color:#4f46e5;text-align:center;line-height:38px;font-style:normal;font-size:22px}
+.logo i{display:inline-block;width:38px;height:38px;border-radius:10px;background:#fff;color:#047857;text-align:center;line-height:38px;font-style:normal;font-size:22px}
 h1{font-size:25px;line-height:1.3;text-align:center;margin:10px 0 4px;font-weight:800;letter-spacing:.2px;text-shadow:0 4px 18px rgba(30,10,90,.45)}
-h1 .pl{background:linear-gradient(90deg,#fff,#e9d5ff 50%,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(30,10,90,.45))}
+h1 .pl{background:linear-gradient(90deg,#fff,#d1fae5 50%,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(30,10,90,.45))}
 h1 em{font-style:normal;font-size:1.15em;background:linear-gradient(90deg,#fde047,#fb923c 45%,#f472b6 75%,#fde047);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px rgba(253,224,71,.55));animation:shine 3s linear infinite}
 @keyframes shine{to{background-position:200% center}}
+h1{position:relative}
+h1::before{content:"";position:absolute;left:50%;top:50%;width:92%;height:150%;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(253,224,71,.38) 0%,rgba(190,242,100,.25) 40%,transparent 70%);filter:blur(14px);z-index:-1;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.sp1,.sp2,.sp3,.sp4{position:absolute;color:#fde047;text-shadow:0 0 10px #fde047,0 0 22px #fb923c;-webkit-text-fill-color:#fde047;animation:tw 1.8s ease-in-out infinite;pointer-events:none}
+.sp1{left:2%;top:-4px;font-size:22px}.sp2{right:3%;top:2px;font-size:16px;animation-delay:.6s}.sp3{left:6%;bottom:-2px;font-size:15px;animation-delay:1.1s}.sp4{right:1%;bottom:-6px;font-size:24px;animation-delay:.3s}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(25deg)}}
 .tag{display:table;margin:6px auto 0;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:bold;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
-.sub{text-align:center;color:#e9d5ff;margin:0 0 14px;font-size:14px}
+.sub{text-align:center;color:#d1fae5;margin:0 0 14px;font-size:14px}
 .box{display:flex;gap:8px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:18px;padding:8px;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .box input{flex:1;min-width:0;border:0;border-radius:10px;padding:14px;font-size:16px;background:#fff;color:#111}
-.box button{border:0;border-radius:10px;background:#fff;color:#4f46e5;font-weight:bold;padding:0 16px;font-size:15px}
+.box button{border:0;border-radius:10px;background:#fff;color:#047857;font-weight:bold;padding:0 16px;font-size:15px}
 .go{width:100%;margin-top:12px;border:0;border-radius:16px;padding:17px;font-size:19px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#fbbf24,#f97316 50%,#ef4444);box-shadow:0 10px 26px rgba(249,115,22,.55),inset 0 1px 0 rgba(255,255,255,.4)}
 .go:disabled{opacity:.7}
 .error{background:#fee2e2;color:#991b1b;border-radius:12px;padding:12px;margin-top:14px;text-align:center}
@@ -49,62 +55,62 @@ h1 em{font-style:normal;font-size:1.15em;background:linear-gradient(90deg,#fde04
 .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 11px;font-size:13px}
 h2{font-size:22px;text-align:center;margin:34px 0 14px}
 .step{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px;margin-bottom:10px;backdrop-filter:blur(6px)}
-.step b{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#fde047,#f97316);color:#4c1d95;text-align:center;line-height:40px;font-size:20px}
+.step b{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#fde047,#f97316);color:#064e3b;text-align:center;line-height:40px;font-size:20px}
 details{background:rgba(255,255,255,.14);border-radius:14px;padding:14px;margin-bottom:10px}
 summary{font-weight:bold}
 details p{margin:10px 0 0;color:#f3e8ff}
 .ad{text-align:center;margin-top:24px}
-.instbar{display:flex;align-items:center;gap:12px;background:#fff;color:#312e81;border-radius:18px;padding:14px;margin-top:22px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.instbar{display:flex;align-items:center;gap:12px;background:#fff;color:#064e3b;border-radius:18px;padding:14px;margin-top:22px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .instbar img{flex:none;width:48px;height:48px;border-radius:12px}
 .instbar div{flex:1;font-size:14px;line-height:1.4}
 .instbar b{display:block;font-size:16px}
-.instbar button{border:0;border-radius:999px;background:linear-gradient(90deg,#6366f1,#db2777);color:#fff;font-weight:bold;padding:11px 16px;font-size:14px}
+.instbar button{border:0;border-radius:999px;background:linear-gradient(90deg,#10b981,#0d9488);color:#fff;font-weight:bold;padding:11px 16px;font-size:14px}
 #ib2{margin:16px 0 4px;padding:10px 14px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
 #ib2 img{width:50px;height:50px;border-radius:13px}
 #ib2 b{font-size:17px;margin-bottom:0}
 #ib2 button{font-size:15px;padding:11px 18px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.inst{border:0;border-radius:999px;background:#fff;color:#6d28d9;font-weight:bold;font-size:14px;padding:10px 16px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.inst{border:0;border-radius:999px;background:#fff;color:#047857;font-weight:bold;font-size:14px;padding:10px 16px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .sp{display:block;margin:22px 0 0;padding:14px;border-radius:14px;background:rgba(255,255,255,.18);border:1px dashed rgba(255,255,255,.6);text-align:center;color:#fff;text-decoration:none;font-weight:bold}
-.sp em{display:block;font-style:normal;font-weight:normal;font-size:12px;color:#e9d5ff;margin-top:4px}
-small{display:block;text-align:center;color:#e9d5ff;margin-top:30px;line-height:1.6}
+.sp em{display:block;font-style:normal;font-weight:normal;font-size:12px;color:#d1fae5;margin-top:4px}
+small{display:block;text-align:center;color:#d1fae5;margin-top:30px;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="wrap">
 <button type="button" class="inst" id="inst" style="display:none"></button>
-<div class="tag">&#10024; ১০০% ফ্রি ভিডিও ডাউনলোডার</div>
-<h1><span class="pl">ফেসবুক ও টিকটক ভিডিও</span><br><em>ফ্রিতে</em> <span class="pl">ডাউনলোড করুন</span></h1>
-<p class="sub">লিংক পেস্ট করুন, বাকিটা আমাদের</p>
+<div class="tag">&#10024; 100% Free Video Downloader</div>
+<h1><i class="sp1">&#10022;</i><i class="sp2">&#10022;</i><i class="sp3">&#10022;</i><i class="sp4">&#10022;</i><span class="pl">Facebook &amp; TikTok Video</span><br><em>Free</em> <span class="pl">Downloader</span></h1>
+<p class="sub">Paste the link, we do the rest</p>
 
 <form method="post" id="f">
   <div class="box">
-    <input type="url" name="url" id="u" placeholder="ভিডিওর লিংক এখানে দিন" required>
-    <button type="button" id="p">পেস্ট</button>
+    <input type="url" name="url" id="u" placeholder="Paste video link here" required>
+    <button type="button" id="p">Paste</button>
   </div>
-  <button class="go" type="submit" id="g">ডাউনলোড করুন</button>
+  <button class="go" type="submit" id="g">Download</button>
 </form>
 {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
-<div class="instbar" id="ib2"><img src="/icon-192.png" alt=""><div><b>হোম স্ক্রিনে অ্যাপ রাখুন</b>পরের বার এক চাপেই খুলবে</div><button type="button" id="inst2">ইনস্টল</button></div>
+<div class="instbar" id="ib2"><img src="/icon-192.png" alt=""><div><b>Add to Home Screen</b>Open it in one tap next time</div><button type="button" id="inst2">Install</button></div>
 
-<!-- বিজ্ঞাপন: Native Banner -->
+<!-- Ad: Native Banner -->
 <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/257ee520b2831cd8322cf5835ac4fa9d"></script>
 <div id="container-257ee520b2831cd8322cf5835ac4fa9d"></div>
 
 
 
-<h2>কীভাবে ডাউনলোড করবেন</h2>
-<div class="step"><b>১</b><div>ফেসবুক বা টিকটকে ভিডিওর <strong>Share</strong> চেপে <strong>Copy link</strong> করুন</div></div>
-<div class="step"><b>২</b><div>এখানে এসে ওপরের ঘরে <strong>পেস্ট</strong> করুন</div></div>
-<div class="step"><b>৩</b><div><strong>ডাউনলোড করুন</strong> চাপুন, ভিডিও ফোনে সেভ হবে</div></div>
+<h2>How to download</h2>
+<div class="step"><b>1</b><div>On Facebook or TikTok, tap <strong>Share</strong> then <strong>Copy link</strong></div></div>
+<div class="step"><b>2</b><div><strong>Paste</strong> the link in the box above</div></div>
+<div class="step"><b>3</b><div>Tap <strong>Download</strong> and the video is saved to your phone</div></div>
 
-<h2>সাধারণ প্রশ্ন</h2>
-<details><summary>ডাউনলোড না হলে কী করব?</summary><p>ভিডিওটা পাবলিক কিনা দেখুন, আর Chrome ব্রাউজারে খুলুন। ফেসবুকের ভেতরের ব্রাউজারে ডাউনলোড আটকে যেতে পারে।</p></details>
-<details><summary>প্রথমবার খুলতে দেরি হয় কেন?</summary><p>কিছুক্ষণ কেউ না এলে সাইট ঘুমিয়ে যায়। খুলতে ১ মিনিটের মতো লাগতে পারে।</p></details>
-<details><summary>প্রাইভেট ভিডিও নামানো যায়?</summary><p>না, শুধু পাবলিক ভিডিও নামানো যায়।</p></details>
+<h2>FAQ</h2>
+<details><summary>What if the download fails?</summary><p>Make sure the video is public and open this site in Chrome. Downloads can get stuck inside the Facebook in-app browser.</p></details>
+<details><summary>Why is the first load slow?</summary><p>The site sleeps when nobody visits for a while. It can take about a minute to wake up.</p></details>
+<details><summary>Can I download private videos?</summary><p>No, only public videos can be downloaded.</p></details>
 
-<small>শুধু নিজের ভিডিও বা মালিকের অনুমতি আছে এমন ভিডিও নামান।<br>ভিডিওর কপিরাইট মূল মালিকের।</small>
+<small>Only download your own videos or videos you have permission to save.<br>Video copyright belongs to the original owner.</small>
 </div>
 <script>
 var f=document.getElementById('f'),u=document.getElementById('u'),g=document.getElementById('g'),p=document.getElementById('p');
@@ -114,8 +120,8 @@ p.onclick=function(){
   }else{u.focus();}
 };
 f.onsubmit=function(){
-  g.disabled=true;g.textContent='অপেক্ষা করুন...';
-  setTimeout(function(){g.disabled=false;g.textContent='ডাউনলোড করুন';},25000);
+  g.disabled=true;g.textContent='Please wait...';
+  setTimeout(function(){g.disabled=false;g.textContent='Download';},25000);
 };
 var dp=null,ib=document.getElementById('inst');
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
@@ -124,11 +130,11 @@ if(window.matchMedia('(display-mode: standalone)').matches){ib.style.display='no
 var ib2=document.getElementById('ib2'),i2=document.getElementById('inst2');
 ib.onclick=function(){
   if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;});}
-  else{alert('অ্যাপ ইনস্টল করতে:\\n১. সাইটটা Chrome ব্রাউজারে খুলুন (ফেসবুকের ভেতরের ব্রাউজারে নয়)\\n২. ওপরে ডানের ⋮ মেনু চাপুন\\n৩. "Add to Home screen" বা "Install app" চাপুন');}
+  else{alert('To install the app:\\n1. Open this site in Chrome (not inside Facebook)\\n2. Tap the ⋮ menu at the top right\\n3. Tap "Add to Home screen" or "Install app"');}
 };
 i2.onclick=function(){ib.click();};
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}
-window.addEventListener('pageshow',function(){g.disabled=false;g.textContent='ডাউনলোড করুন';});
+window.addEventListener('pageshow',function(){g.disabled=false;g.textContent='Download';});
 </script>
 <script data-cfasync="false" src="https://bauval.org/14/e5cc1328e203d7e95443746b3e7a270a"></script>
 </body>
@@ -151,7 +157,7 @@ def home():
 
     url = request.form.get("url", "").strip()
     if not is_allowed(url):
-        return render_template_string(PAGE, error="শুধু Facebook বা TikTok লিংক দিন।")
+        return render_template_string(PAGE, error="Please enter a Facebook or TikTok link only.")
 
     folder = tempfile.mkdtemp()
     options = {
@@ -170,7 +176,7 @@ def home():
     except Exception as e:
         print(e)
         shutil.rmtree(folder, ignore_errors=True)
-        return render_template_string(PAGE, error="ডাউনলোড হয়নি। লিংকটা পাবলিক কিনা দেখুন।")
+        return render_template_string(PAGE, error="Download failed. Please check that the video is public.")
 
 
 ICONS = {
@@ -182,14 +188,14 @@ ICONS = {
 @app.route("/manifest.json")
 def manifest():
     return jsonify(
-        name="ভিডিও ডাউনলোডার",
-        short_name="ডাউনলোডার",
+        name="Video Downloader",
+        short_name="Downloader",
         start_url="/",
         id="/",
         scope="/",
         display="standalone",
-        background_color="#4f46e5",
-        theme_color="#4f46e5",
+        background_color="#047857",
+        theme_color="#047857",
         icons=[
             {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
             {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
