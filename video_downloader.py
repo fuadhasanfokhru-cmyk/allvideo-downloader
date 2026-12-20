@@ -29,7 +29,7 @@ PAGE = """
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:sans-serif;color:#fff;background:radial-gradient(circle at 15% 0%,#6366f1 0%,transparent 45%),radial-gradient(circle at 100% 100%,#db2777 0%,transparent 50%),linear-gradient(160deg,#4338ca 0%,#7e22ce 55%,#be185d 100%);min-height:100vh}
-.wrap{max-width:520px;margin:auto;padding:28px 18px 40px}
+.wrap{max-width:520px;margin:auto;padding:8px 18px 40px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:bold;font-size:18px}
 .logo img{border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .logo i{display:inline-block;width:38px;height:38px;border-radius:10px;background:#fff;color:#4f46e5;text-align:center;line-height:38px;font-style:normal;font-size:22px}
@@ -37,7 +37,7 @@ h1{font-size:25px;line-height:1.3;text-align:center;margin:10px 0 4px;font-weigh
 h1 .pl{background:linear-gradient(90deg,#fff,#e9d5ff 50%,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(30,10,90,.45))}
 h1 em{font-style:normal;font-size:1.15em;background:linear-gradient(90deg,#fde047,#fb923c 45%,#f472b6 75%,#fde047);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px rgba(253,224,71,.55));animation:shine 3s linear infinite}
 @keyframes shine{to{background-position:200% center}}
-.tag{display:table;margin:12px auto 0;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:bold;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.tag{display:table;margin:6px auto 0;padding:4px 14px;border-radius:999px;font-size:13px;font-weight:bold;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
 .sub{text-align:center;color:#e9d5ff;margin:0 0 14px;font-size:14px}
 .box{display:flex;gap:8px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);border-radius:18px;padding:8px;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .box input{flex:1;min-width:0;border:0;border-radius:10px;padding:14px;font-size:16px;background:#fff;color:#111}
@@ -59,7 +59,7 @@ details p{margin:10px 0 0;color:#f3e8ff}
 .instbar div{flex:1;font-size:14px;line-height:1.4}
 .instbar b{display:block;font-size:16px}
 .instbar button{border:0;border-radius:999px;background:linear-gradient(90deg,#6366f1,#db2777);color:#fff;font-weight:bold;padding:11px 16px;font-size:14px}
-#ib2{margin:0 0 4px;padding:10px 14px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+#ib2{margin:16px 0 4px;padding:10px 14px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
 #ib2 img{width:50px;height:50px;border-radius:13px}
 #ib2 b{font-size:17px;margin-bottom:0}
 #ib2 button{font-size:15px;padding:11px 18px}
@@ -73,7 +73,6 @@ small{display:block;text-align:center;color:#e9d5ff;margin-top:30px;line-height:
 <body>
 <div class="wrap">
 <button type="button" class="inst" id="inst" style="display:none"></button>
-<div class="instbar" id="ib2"><img src="/icon-192.png" alt=""><div><b>হোম স্ক্রিনে অ্যাপ রাখুন</b>পরের বার এক চাপেই খুলবে</div><button type="button" id="inst2">ইনস্টল</button></div>
 <div class="tag">&#10024; ১০০% ফ্রি ভিডিও ডাউনলোডার</div>
 <h1><span class="pl">ফেসবুক ও টিকটক ভিডিও</span><br><em>ফ্রিতে</em> <span class="pl">ডাউনলোড করুন</span></h1>
 <p class="sub">লিংক পেস্ট করুন, বাকিটা আমাদের</p>
@@ -87,7 +86,7 @@ small{display:block;text-align:center;color:#e9d5ff;margin-top:30px;line-height:
 </form>
 {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
-<div class="chips"><span>&#10003; সম্পূর্ণ ফ্রি</span><span>&#10003; অ্যাপ লাগবে না</span><span>&#10003; ফোনে ও কম্পিউটারে</span></div>
+<div class="instbar" id="ib2"><img src="/icon-192.png" alt=""><div><b>হোম স্ক্রিনে অ্যাপ রাখুন</b>পরের বার এক চাপেই খুলবে</div><button type="button" id="inst2">ইনস্টল</button></div>
 
 <!-- বিজ্ঞাপন: Native Banner -->
 <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/257ee520b2831cd8322cf5835ac4fa9d"></script>
